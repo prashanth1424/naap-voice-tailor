@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets — NEVER commit this
+.env
+
+# macOS metadata
+.DS_Store
+
+# Windows thumbnail cache
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS temp files
+*.tmp
+*.bak
+
+# .env.example IS intentionally tracked (contains only optional placeholders)
+!.env.example

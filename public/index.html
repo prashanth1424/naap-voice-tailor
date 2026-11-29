@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaapVoice — Hands-Free Hinglish Measurement Book</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✂️</div>
+      <div>
+        <h1>NaapVoice</h1>
+        <p class="subtitle">Hands-Free Hinglish Measurement Book for Indian Tailors</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="waveform" class="waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span id="statusBadge" class="status-badge status-ready">Ready</span>
+      <button id="ttsToggleBtn" class="btn btn-ghost" type="button" title="Toggle spoken voice replies">
+        🔊 Voice Replies: ON
+      </button>
+    </div>
+  </header>
+
+  <section class="demo-bar" aria-label="No-Mic Demo Commands">
+    <div class="demo-bar-header">
+      <span class="demo-label">🎙️ No-Mic Demo Chips (Click any to test):</span>
+      <span class="demo-hint">Try fractions (saade, sawa, paune, dedh, dhai) or "Chest 360" for smart error check</span>
+    </div>
+    <div id="demoChips" class="demo-chips"></div>
+  </section>
+
+  <main class="layout">
+    <!-- Left Column: Voice Console & Measurement Book -->
+    <section class="panel book-panel">
+      <div class="template-tabs" role="tablist" aria-label="Garment Templates">
+        <button class="tab-btn active" data-template="blouse" role="tab" aria-selected="true">Blouse (ब्लाउज़)</button>
+        <button class="tab-btn" data-template="kurta" role="tab" aria-selected="false">Kurta (कुर्ता)</button>
+        <button class="tab-btn" data-template="salwar" role="tab" aria-selected="false">Salwar Suit (सलवार सूट)</button>
+      </div>
+
+      <div class="voice-console">
+        <div class="voice-buttons">
+          <button id="micBtn" class="btn btn-primary" type="button">
+            🎙️ Start Voice (en-IN)
+          </button>
+          <button id="pauseBtn" class="btn btn-secondary" type="button">
+            ⏸️ Hold On
+          </button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">
+            🗑️ Clear
+          </button>
+        </div>
+
+        <form id="manualCommandForm" class="command-form">
+          <input
+            id="manualCommandInput"
+            type="text"
+            placeholder='Type Hinglish command e.g. "Chhati saade 36, kamar paune 30, baju 15"'
+            autocomplete="off"
+          />
+          <button class="btn btn-accent" type="submit">Apply</button>
+        </form>
+
+        <div class="transcript-box">
+          <div class="transcript-row">
+            <span class="tag">Heard:</span>
+            <span id="heardText" class="transcript-text muted">Waiting for voice or demo chip...</span>
+          </div>
+          <div class="transcript-row">
+            <span class="tag tag-reply">NaapVoice:</span>
+            <span id="replyText" class="transcript-text">Select a garment tab and speak measurements in inches.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amber Out-of-Range Confirmation Banner -->
+      <div id="amberAlert" class="amber-alert hidden" role="alert">
+        <div class="amber-content">
+          <span class="amber-icon">⚠️</span>
+          <div>
+            <strong id="amberTitle">Out-of-range measurement</strong>
+            <p id="amberMessage">Did you say Chest 36"?</p>
+          </div>
+        </div>
+        <div class="amber-actions">
+          <button id="amberYesBtn" class="btn btn-amber-yes" type="button">Yes (Accept)</button>
+          <button id="amberNoBtn" class="btn btn-amber-no" type="button">No (Discard)</button>
+        </div>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="customer-row">
+        <label class="input-group">
+          <span>Customer Name</span>
+          <input id="customerName" type="text" placeholder="e.g. Sunita Sharma" />
+        </label>
+        <label class="input-group">
+          <span>WhatsApp Phone</span>
+          <input id="customerPhone" type="tel" placeholder="e.g. 9876543210" />
+        </label>
+        <label class="input-group">
+          <span>Tailor Notes</span>
+          <input id="orderNotes" type="text" placeholder="e.g. Padded, deep back, piping" />
+        </label>
+      </div>
+
+      <!-- Measurement Fields Grid -->
+      <div class="fields-header">
+        <h2 id="templateTitle">Blouse Measurements (Inches)</h2>
+        <span id="progressText" class="progress-text">0 / 4 required filled</span>
+      </div>
+      <div id="fieldsGrid" class="fields-grid"></div>
+    </section>
+
+    <!-- Right Column: Live WhatsApp Receipt & Saved Register -->
+    <aside class="panel sidebar-panel">
+      <div class="card slip-card">
+        <div class="card-header">
+          <h2>WhatsApp Measurement Slip</h2>
+          <span class="badge-live">LIVE</span>
+        </div>
+        <pre id="slipPreview" class="slip-preview"></pre>
+        <div class="slip-actions">
+          <a id="whatsappLink" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+            💬 Send on WhatsApp
+          </a>
+          <button id="copySlipBtn" class="btn btn-secondary" type="button">📋 Copy</button>
+          <button id="saveOrderBtn" class="btn btn-primary" type="button">💾 Save Order</button>
+        </div>
+      </div>
+
+      <div class="card register-card">
+        <div class="card-header">
+          <h2>Local Tailor Register</h2>
+          <span id="orderCount" class="count-pill">0 saved</span>
+        </div>
+        <input id="registerSearch" class="search-input" type="search" placeholder="Search by customer or garment..." />
+        <div id="orderHistory" class="order-history"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/parser.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

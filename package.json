@@ -1,0 +1,21 @@
+{
+  "name": "naap-voice-tailor",
+  "version": "1.0.0",
+  "description": "NaapVoice - Hands-free Hinglish voice measurement book for Indian tailors",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "tailor",
+    "voice",
+    "hinglish",
+    "measurements",
+    "india",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
